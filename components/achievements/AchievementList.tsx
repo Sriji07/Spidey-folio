@@ -12,7 +12,6 @@ import {
 
 interface Achievement {
     id: number;
-    code: string;
     title: string;
     category: string;
     status: string;
@@ -114,9 +113,7 @@ export default function AchievementList({
 
                             <div className="flex-1">
 
-                                <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-cyan-300">
-                                    {item.code}
-                                </p>
+
 
                                 <h4 className="mt-1 font-semibold text-white">
                                     {item.title}
