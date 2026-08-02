@@ -7,7 +7,6 @@ interface Achievement {
     id: number;
     title: string;
     subtitle: string;
-    description: string;
     status: string;
     category: string;
     link: string;
@@ -110,9 +109,7 @@ export default function AchievementDetails({
                         Archive Notes
                     </p>
 
-                    <p className="mt-5 max-w-3xl leading-8 text-slate-300">
-                        {achievement.description}
-                    </p>
+
                 </div>
 
                 {/* Button */}
