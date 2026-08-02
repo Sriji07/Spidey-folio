@@ -1,0 +1,81 @@
+"use client";
+
+import { motion } from "framer-motion";
+import ContactInfo from "./ContactInfo";
+import ContactForm from "./ContactForm";
+
+export default function ContactTerminal() {
+    return (
+        <section
+            id="contact"
+            className="relative min-h-screen overflow-hidden px-6 py-24"
+        >
+            {/* Background */}
+
+            <div className="absolute inset-0 -z-10 overflow-hidden">
+
+                <div className="absolute left-10 top-10 h-[450px] w-[450px] rounded-full bg-cyan-500/10 blur-[170px]" />
+
+                <div className="absolute right-10 bottom-10 h-[450px] w-[450px] rounded-full bg-pink-500/10 blur-[170px]" />
+
+                {/* Grid */}
+
+                <div
+                    className="
+            absolute
+            inset-0
+            opacity-[0.04]
+            [background-image:linear-gradient(to_right,#22d3ee_1px,transparent_1px),linear-gradient(to_bottom,#22d3ee_1px,transparent_1px)]
+            [background-size:70px_70px]
+          "
+                />
+
+                {/* Spider Watermark */}
+
+                <div className="absolute inset-0 flex items-center justify-center opacity-[0.03]">
+
+                    <span className="text-[28rem]">
+                        🕷
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div className="mx-auto max-w-7xl">
+
+                {/* Heading */}
+
+                <motion.div
+                    initial={{ opacity: 0, y: 35 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="mb-14 text-center"
+                >
+                    <p className="font-mono uppercase tracking-[0.45em] text-cyan-300 text-sm">
+                        Spider Society Network
+                    </p>
+
+                    <h2 className="heading mt-4 text-8xl">
+                        COMMUNICATION TERMINAL
+                    </h2>
+
+
+
+                </motion.div>
+
+                {/* Main Layout */}
+
+                <div className="grid gap-8 lg:grid-cols-[380px_1fr]">
+
+                    <ContactInfo />
+
+                    <ContactForm />
+
+                </div>
+
+            </div>
+
+        </section>
+    );
+}
