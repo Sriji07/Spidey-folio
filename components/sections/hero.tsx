@@ -96,21 +96,21 @@ export default function Hero() {
 
                     <motion.p
                         initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
+                        animate={{ opacity: 4 }}
                         transition={{
                             delay: 0.8,
                             duration: 0.6,
                         }}
                         className="
-          mt-8
-          max-w-2xl
-          text-lg
-          leading-8
-          text-[var(--text-secondary)]
-          "
+    mt-8
+    max-w-2xl
+    text-lg
+    leading-8
+    text-slate-300
+"
                     >
-                        Building intelligent applications with modern web technologies,
-                        thoughtful design, and a passion for solving real-world problems.
+                        I'm an Information Technology graduate with internship experience in backend development using Java, Spring Boot, and AWS. I've built scalable REST APIs and AI-powered full-stack applications, with a strong foundation in data structures, algorithms, cloud technologies, and problem-solving. I'm passionate about building impactful software and continuously learning new technologies.
+
                     </motion.p>
 
                     <motion.div
@@ -122,13 +122,16 @@ export default function Hero() {
                         }}
                         className="mt-12"
                     >
-                        <PrimaryButton text="Download Resume" />
+                        <PrimaryButton
+                            text="Contact Me"
+                            href="#contact"
+                        />
                     </motion.div>
                 </div>
             </motion.div>
 
             <ScrollIndicator />
 
-        </section>
+        </section >
     );
 }

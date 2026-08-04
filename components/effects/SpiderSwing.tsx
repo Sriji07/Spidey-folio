@@ -34,17 +34,17 @@ export default function SpiderSwing() {
             {/* Web */}
             <div
                 className="
-                    absolute
-                    -top-[75vh]
-                    left-1/2
-                    h-[75vh]
-                    w-[2px]
-                    -translate-x-1/2
-                    bg-gradient-to-b
-                    from-white
-                    via-white/80
-                    to-transparent
-                "
+        absolute
+        -top-[180vh]
+        left-1/2
+        h-[180vh]
+        w-px
+        -translate-x-1/2
+        bg-gradient-to-b
+        from-white/70
+        via-white/60
+        to-transparent
+    "
             />
 
             {/* Spider */}
@@ -60,8 +60,8 @@ export default function SpiderSwing() {
                 <Image
                     src="/images/spider/spider-swing.png"
                     alt="Spider Swing"
-                    width={170}
-                    height={170}
+                    width={100}
+                    height={100}
                     priority
                     draggable={false}
                     className="select-none"

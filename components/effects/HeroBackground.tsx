@@ -3,22 +3,17 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 
-import { useMouseParallax } from "@/hooks/useMouseParallax";
-
 export default function HeroBackground() {
-    const { x, y } = useMouseParallax(18);
-
     return (
         <motion.div
             animate={{
-                x,
-                y,
-                scale: 1.05,
+                scale: [1.02, 1.06, 1.02],
+                opacity: [0.96, 1, 0.96],
             }}
             transition={{
-                type: "spring",
-                stiffness: 40,
-                damping: 20,
+                duration: 12,
+                repeat: Infinity,
+                ease: "easeInOut",
             }}
             className="absolute inset-0 -z-20 overflow-hidden"
         >

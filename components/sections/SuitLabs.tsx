@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { experiences } from "@/constants/experience";
 import {
@@ -12,10 +12,28 @@ import {
     CheckCircle2,
 } from "lucide-react";
 
+const TITLE = "SUIT LABS";
+
 export default function SuitLabs() {
     const [active, setActive] = useState(0);
+    const [text, setText] = useState("");
 
     const exp = experiences[active];
+
+    useEffect(() => {
+        let index = 0;
+
+        const interval = setInterval(() => {
+            setText(TITLE.slice(0, index + 1));
+            index++;
+
+            if (index >= TITLE.length) {
+                clearInterval(interval);
+            }
+        }, 60);
+
+        return () => clearInterval(interval);
+    }, []);
 
     return (
         <section
@@ -30,23 +48,50 @@ export default function SuitLabs() {
 
             <div className="max-w-7xl mx-auto">
 
-                {/* Heading */}
+                {/* Header */}
 
-                <motion.div
-                    initial={{ opacity: 0, y: 40 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    className="text-center mb-16"
-                >
-                    <p className="font-mono tracking-[0.45em] text-cyan-300 text-xl uppercase">
+                <div className="mb-20 text-center">
+
+                    <motion.p
+                        initial={{ opacity: 0 }}
+                        whileInView={{ opacity: 1 }}
+                        transition={{ duration: 0.5 }}
+                        className="mb-3 font-mono uppercase tracking-[0.5em] text-cyan-300"
+                    >
                         Prototype Experience Center
-                    </p>
+                    </motion.p>
 
-                    <h2 className="heading text-8xl mt-5">
-                        SUIT LABS
+                    <h2
+                        className="
+                            heading
+                            text-5xl
+                            md:text-8xl
+                            uppercase
+                            tracking-[0.15em]
+                            text-white
+                        "
+                    >
+                        {text}
+
+                        <span className="animate-pulse text-cyan-400">
+                            |
+                        </span>
+
                     </h2>
 
-                </motion.div>
+                    <motion.div
+                        initial={{ width: 0 }}
+                        whileInView={{ width: 220 }}
+                        transition={{
+                            delay: 1.7,
+                            duration: 0.8,
+                        }}
+                        className="mx-auto mt-6 h-[2px] bg-cyan-400"
+                    />
+
+                </div>
+
+                {/* Main Layout */}
 
                 <div className="grid lg:grid-cols-2 gap-12 items-center">
 
@@ -59,7 +104,7 @@ export default function SuitLabs() {
                             initial={{
                                 opacity: 0,
                                 rotate: -10,
-                                scale: .8,
+                                scale: 0.8,
                             }}
                             animate={{
                                 opacity: 1,
@@ -69,18 +114,15 @@ export default function SuitLabs() {
                             exit={{
                                 opacity: 0,
                                 rotate: 10,
-                                scale: .8,
+                                scale: 0.8,
                             }}
                             transition={{
-                                duration: .6,
+                                duration: 0.6,
                             }}
                             className="relative flex justify-center"
                         >
-                            {/* Glow */}
 
                             <div className="absolute h-80 w-80 rounded-full bg-cyan-400/20 blur-[120px]" />
-
-                            {/* Suit */}
 
                             <motion.div
                                 animate={{
@@ -92,19 +134,20 @@ export default function SuitLabs() {
                                     ease: "easeInOut",
                                 }}
                                 className="
-                                relative
-                                h-[450px]
-                                w-[320px]
-                                rounded-[40px]
-                                border
-                                border-cyan-400/20
-                                bg-gradient-to-b
-                                from-slate-900
-                                to-slate-950
-                                backdrop-blur-xl
-                                shadow-[0_0_60px_rgba(34,211,238,.15)]
-                            "
+                                    relative
+                                    h-[450px]
+                                    w-[320px]
+                                    rounded-[40px]
+                                    border
+                                    border-cyan-400/20
+                                    bg-gradient-to-b
+                                    from-slate-900
+                                    to-slate-950
+                                    backdrop-blur-xl
+                                    shadow-[0_0_60px_rgba(34,211,238,.15)]
+                                "
                             >
+
                                 <div className="absolute inset-0 rounded-[40px] bg-[radial-gradient(circle_at_top,#22d3ee15,transparent_60%)]" />
 
                                 <div className="flex h-full flex-col justify-center items-center">
@@ -149,25 +192,21 @@ export default function SuitLabs() {
                                 x: -60,
                             }}
                             transition={{
-                                duration: .5,
+                                duration: 0.5,
                             }}
                             className="
-                            rounded-3xl
-                            border
-                            border-cyan-400/20
-                            bg-slate-950/60
-                            backdrop-blur-xl
-                            p-10
-                        "
+                                rounded-3xl
+                                border
+                                border-cyan-400/20
+                                bg-slate-950/60
+                                backdrop-blur-xl
+                                p-10
+                            "
                         >
-
-                            {/* Role */}
 
                             <h3 className="heading text-4xl">
                                 {exp.role}
                             </h3>
-
-                            {/* Info */}
 
                             <div className="mt-8 space-y-4">
 
@@ -185,11 +224,7 @@ export default function SuitLabs() {
 
                             </div>
 
-                            {/* Divider */}
-
                             <div className="my-10 h-px bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent" />
-
-                            {/* Mission */}
 
                             <h4 className="font-mono text-cyan-300 tracking-[0.3em] uppercase text-sm">
                                 Mission Log
@@ -210,7 +245,7 @@ export default function SuitLabs() {
                                             x: 0,
                                         }}
                                         transition={{
-                                            delay: i * .15,
+                                            delay: i * 0.15,
                                         }}
                                         className="flex gap-4"
                                     >
@@ -230,8 +265,6 @@ export default function SuitLabs() {
 
                             </div>
 
-                            {/* Tech */}
-
                             <div className="mt-12">
 
                                 <h4 className="font-mono text-cyan-300 tracking-[0.3em] uppercase text-sm flex items-center gap-2">
@@ -250,15 +283,15 @@ export default function SuitLabs() {
                                                 y: -3,
                                             }}
                                             className="
-                                            rounded-full
-                                            border
-                                            border-cyan-400/20
-                                            bg-cyan-500/10
-                                            px-4
-                                            py-2
-                                            text-sm
-                                            text-cyan-200
-                                        "
+                                                rounded-full
+                                                border
+                                                border-cyan-400/20
+                                                bg-cyan-500/10
+                                                px-4
+                                                py-2
+                                                text-sm
+                                                text-cyan-200
+                                            "
                                         >
                                             {tech}
                                         </motion.span>
@@ -284,20 +317,20 @@ export default function SuitLabs() {
                         <motion.button
                             key={item.id}
                             whileHover={{ scale: 1.08 }}
-                            whileTap={{ scale: .95 }}
+                            whileTap={{ scale: 0.95 }}
                             onClick={() => setActive(index)}
                             className={`
-                            px-8
-                            py-3
-                            rounded-full
-                            border
-                            transition-all
-                            duration-300
-                            ${active === index
+                                px-8
+                                py-3
+                                rounded-full
+                                border
+                                transition-all
+                                duration-300
+                                ${active === index
                                     ? "border-cyan-400 bg-cyan-500/20 text-cyan-300 shadow-[0_0_20px_rgba(34,211,238,.35)]"
                                     : "border-slate-700 text-slate-400 hover:border-cyan-400/40"
                                 }
-                        `}
+                            `}
                         >
                             {item.suit}
                         </motion.button>
