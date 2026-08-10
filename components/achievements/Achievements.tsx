@@ -101,6 +101,8 @@ export default function Achievements() {
 
                 {/* Main Content */}
 
+                {/* Main Content */}
+
                 <div className="grid gap-8 lg:grid-cols-[320px_1fr]">
 
                     <AchievementList
@@ -109,12 +111,14 @@ export default function Achievements() {
                         setSelected={setSelected}
                     />
 
-                    <AchievementDetails
-                        achievement={achievement}
-                    />
+                    {/* Hidden on mobile, visible from md onwards */}
+                    <div className="hidden md:block">
+                        <AchievementDetails
+                            achievement={achievement}
+                        />
+                    </div>
 
                 </div>
-
             </div>
 
         </section>

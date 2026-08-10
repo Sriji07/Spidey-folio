@@ -25,28 +25,51 @@ export default function MissionList({
     return (
         <div
             className="
-        rounded-3xl
-        border
-        border-cyan-400/20
-        bg-slate-950/60
-        backdrop-blur-xl
-        p-6
-        h-fit
-      "
+                rounded-3xl
+                border
+                border-cyan-400/20
+                bg-slate-950/60
+                p-4
+                backdrop-blur-xl
+                sm:p-6
+            "
         >
-            <div className="mb-6">
 
-                <p className="font-mono uppercase tracking-[0.35em] text-cyan-300 text-xs">
+            {/* Header */}
+
+            <div className="mb-3 sm:mb-6">
+
+                <p
+                    className="
+                        font-mono
+                        text-[8px]
+                        uppercase
+                        tracking-[0.28em]
+                        text-cyan-300
+                        sm:text-xs
+                        sm:tracking-[0.35em]
+                    "
+                >
                     Spider Database
                 </p>
 
-                <h3 className="heading text-3xl mt-2">
+                <h3
+                    className="
+                        heading
+                        mt-1
+                        text-xl
+                        sm:mt-2
+                        sm:text-3xl
+                    "
+                >
                     Mission Board
                 </h3>
 
             </div>
 
-            <div className="space-y-4">
+            {/* Mission List */}
+
+            <div className="space-y-1.5 sm:space-y-4">
 
                 {missions.map((mission, index) => {
 
@@ -64,21 +87,25 @@ export default function MissionList({
                             }}
                             onClick={() => setActiveMission(index)}
                             className={`
-                relative
-                w-full
-                overflow-hidden
-                rounded-2xl
-                border
-                p-5
-                text-left
-                transition-all
-                duration-300
-                ${active
-                                    ? "border-cyan-400 bg-cyan-500/10 shadow-[0_0_30px_rgba(34,211,238,.25)]"
+                                relative
+                                w-full
+                                overflow-hidden
+                                rounded-xl
+                                border
+                                p-2.5
+                                text-left
+                                transition-all
+                                duration-300
+                                sm:rounded-2xl
+                                sm:p-5
+
+                                ${active
+                                    ? "border-cyan-400 bg-cyan-500/10 shadow-[0_0_20px_rgba(34,211,238,.2)]"
                                     : "border-slate-800 hover:border-cyan-400/30"
                                 }
-              `}
+                            `}
                         >
+
                             {/* Animated left bar */}
 
                             <motion.div
@@ -86,34 +113,89 @@ export default function MissionList({
                                     opacity: active ? 1 : 0,
                                 }}
                                 className="
-                  absolute
-                  left-0
-                  top-0
-                  h-full
-                  w-1
-                  bg-cyan-400
-                "
+                                    absolute
+                                    left-0
+                                    top-0
+                                    h-full
+                                    w-[2px]
+                                    bg-cyan-400
+                                    sm:w-1
+                                "
                             />
 
-                            <p className="font-mono text-xs uppercase tracking-[0.35em] text-cyan-300">
+                            {/* Mission Code */}
+
+                            <p
+                                className="
+                                    font-mono
+                                    text-[8px]
+                                    uppercase
+                                    tracking-[0.25em]
+                                    text-cyan-300
+                                    sm:text-xs
+                                    sm:tracking-[0.35em]
+                                "
+                            >
                                 {mission.code}
                             </p>
 
-                            <h4 className="mt-2 text-xl font-bold text-white">
+                            {/* Mission Title */}
+
+                            <h4
+                                className="
+                                    mt-0.5
+                                    text-base
+                                    font-bold
+                                    text-white
+                                    sm:mt-2
+                                    sm:text-xl
+                                "
+                            >
                                 {mission.title}
                             </h4>
 
-                            <p className="mt-2 text-sm text-slate-400">
+                            {/* Classification */}
+
+                            <p
+                                className="
+                                    mt-0.5
+                                    text-[10px]
+                                    text-slate-400
+                                    sm:mt-2
+                                    sm:text-sm
+                                "
+                            >
                                 {mission.classification}
                             </p>
 
-                            <div className="mt-5 flex items-center justify-between">
+                            {/* Status */}
 
-                                <div className="flex items-center gap-2 text-green-400">
+                            <div
+                                className="
+                                    mt-2
+                                    flex
+                                    items-center
+                                    justify-between
+                                    sm:mt-5
+                                "
+                            >
 
-                                    <CheckCircle2 size={16} />
+                                <div
+                                    className="
+                                        flex
+                                        items-center
+                                        gap-1
+                                        text-green-400
+                                        sm:gap-2
+                                    "
+                                >
 
-                                    <span className="text-sm">
+                                    <CheckCircle2
+                                        size={11}
+                                        className="sm:h-4 sm:w-4"
+                                    />
+
+                                    <span className="text-[9px] sm:text-sm">
                                         {mission.status}
                                     </span>
 
@@ -123,14 +205,17 @@ export default function MissionList({
                                     <motion.div
                                         layoutId="activeMission"
                                         className="
-                      rounded-full
-                      bg-cyan-400
-                      px-3
-                      py-1
-                      text-xs
-                      font-semibold
-                      text-slate-950
-                    "
+                                            rounded-full
+                                            bg-cyan-400
+                                            px-2
+                                            py-0.5
+                                            text-[8px]
+                                            font-semibold
+                                            text-slate-950
+                                            sm:px-3
+                                            sm:py-1
+                                            sm:text-xs
+                                        "
                                     >
                                         ACTIVE
                                     </motion.div>
@@ -141,7 +226,9 @@ export default function MissionList({
                         </motion.button>
                     );
                 })}
+
             </div>
+
         </div>
     );
 }

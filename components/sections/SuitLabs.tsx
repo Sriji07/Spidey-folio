@@ -38,25 +38,75 @@ export default function SuitLabs() {
     return (
         <section
             id="experience"
-            className="relative py-32 px-3 overflow-hidden"
+            className="
+                relative
+                overflow-hidden
+                px-4
+                py-24
+                sm:px-6
+                sm:py-28
+                md:py-32
+            "
         >
             {/* Background Glow */}
+
             <div className="absolute inset-0 -z-10">
-                <div className="absolute left-1/2 top-40 h-96 w-96 -translate-x-1/2 rounded-full bg-cyan-500/10 blur-[140px]" />
-                <div className="absolute right-20 bottom-0 h-72 w-72 rounded-full bg-purple-500/10 blur-[120px]" />
+                <div
+                    className="
+                        absolute
+                        left-1/2
+                        top-40
+                        h-72
+                        w-72
+                        -translate-x-1/2
+                        rounded-full
+                        bg-cyan-500/10
+                        blur-[120px]
+                        sm:h-96
+                        sm:w-96
+                        sm:blur-[140px]
+                    "
+                />
+
+                <div
+                    className="
+                        absolute
+                        right-0
+                        bottom-0
+                        h-60
+                        w-60
+                        rounded-full
+                        bg-purple-500/10
+                        blur-[100px]
+                        sm:right-20
+                        sm:h-72
+                        sm:w-72
+                        sm:blur-[120px]
+                    "
+                />
             </div>
 
-            <div className="max-w-7xl mx-auto">
+            <div className="mx-auto max-w-7xl">
 
                 {/* Header */}
 
-                <div className="mb-20 text-center">
+                <div className="mb-12 text-center sm:mb-20">
 
                     <motion.p
                         initial={{ opacity: 0 }}
                         whileInView={{ opacity: 1 }}
+                        viewport={{ once: true }}
                         transition={{ duration: 0.5 }}
-                        className="mb-3 font-mono uppercase tracking-[0.5em] text-cyan-300"
+                        className="
+                            mb-3
+                            font-mono
+                            text-xs
+                            uppercase
+                            tracking-[0.3em]
+                            text-cyan-300
+                            sm:text-sm
+                            sm:tracking-[0.5em]
+                        "
                     >
                         Prototype Experience Center
                     </motion.p>
@@ -65,10 +115,12 @@ export default function SuitLabs() {
                         className="
                             heading
                             text-5xl
-                            md:text-8xl
                             uppercase
-                            tracking-[0.15em]
+                            tracking-[0.1em]
                             text-white
+                            sm:text-6xl
+                            sm:tracking-[0.15em]
+                            md:text-8xl
                         "
                     >
                         {text}
@@ -76,26 +128,69 @@ export default function SuitLabs() {
                         <span className="animate-pulse text-cyan-400">
                             |
                         </span>
-
                     </h2>
 
                     <motion.div
                         initial={{ width: 0 }}
                         whileInView={{ width: 220 }}
+                        viewport={{ once: true }}
                         transition={{
                             delay: 1.7,
                             duration: 0.8,
                         }}
-                        className="mx-auto mt-6 h-[2px] bg-cyan-400"
+                        className="
+                            mx-auto
+                            mt-5
+                            h-[2px]
+                            max-w-[180px]
+                            bg-cyan-400
+                            sm:mt-6
+                            sm:max-w-none
+                        "
                     />
+
+                </div>
+
+                {/* MOBILE SUIT SELECTOR */}
+
+                <div className="mb-6 flex justify-center gap-3 lg:hidden">
+
+                    {experiences.map((item, index) => (
+
+                        <motion.button
+                            key={item.id}
+                            whileTap={{ scale: 0.95 }}
+                            onClick={() => setActive(index)}
+                            className={`
+                                rounded-full
+                                border
+                                px-5
+                                py-2
+                                text-xs
+                                font-semibold
+                                uppercase
+                                tracking-[0.15em]
+                                transition-all
+                                duration-300
+
+                                ${active === index
+                                    ? "border-cyan-300 bg-cyan-400/20 text-cyan-200 shadow-[0_0_25px_rgba(34,211,238,.45)]"
+                                    : "border-slate-700 bg-slate-900/40 text-slate-400"
+                                }
+                            `}
+                        >
+                            {item.suit}
+                        </motion.button>
+
+                    ))}
 
                 </div>
 
                 {/* Main Layout */}
 
-                <div className="grid lg:grid-cols-2 gap-12 items-center">
+                <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
 
-                    {/* LEFT */}
+                    {/* LEFT — SUIT CARD */}
 
                     <AnimatePresence mode="wait">
 
@@ -119,10 +214,24 @@ export default function SuitLabs() {
                             transition={{
                                 duration: 0.6,
                             }}
-                            className="relative flex justify-center"
+                            className="
+                                relative
+                                hidden
+                                justify-center
+                                lg:flex
+                            "
                         >
 
-                            <div className="absolute h-80 w-80 rounded-full bg-cyan-400/20 blur-[120px]" />
+                            <div
+                                className="
+                                    absolute
+                                    h-80
+                                    w-80
+                                    rounded-full
+                                    bg-cyan-400/20
+                                    blur-[120px]
+                                "
+                            />
 
                             <motion.div
                                 animate={{
@@ -148,20 +257,41 @@ export default function SuitLabs() {
                                 "
                             >
 
-                                <div className="absolute inset-0 rounded-[40px] bg-[radial-gradient(circle_at_top,#22d3ee15,transparent_60%)]" />
+                                <div
+                                    className="
+                                        absolute
+                                        inset-0
+                                        rounded-[40px]
+                                        bg-[radial-gradient(circle_at_top,#22d3ee15,transparent_60%)]
+                                    "
+                                />
 
-                                <div className="flex h-full flex-col justify-center items-center">
+                                <div className="flex h-full flex-col items-center justify-center">
 
                                     <Shield
                                         size={150}
                                         className="text-cyan-300"
                                     />
 
-                                    <h3 className="heading text-4xl mt-6">
+                                    <h3 className="heading mt-6 text-4xl">
                                         {exp.suit}
                                     </h3>
 
-                                    <span className="mt-3 rounded-full border border-cyan-400/20 bg-cyan-500/10 px-5 py-2 text-cyan-300 text-sm uppercase tracking-widest">
+                                    <span
+                                        className="
+                                            mt-3
+                                            rounded-full
+                                            border
+                                            border-cyan-400/20
+                                            bg-cyan-500/10
+                                            px-5
+                                            py-2
+                                            text-sm
+                                            uppercase
+                                            tracking-widest
+                                            text-cyan-300
+                                        "
+                                    >
                                         ACTIVE SUIT
                                     </span>
 
@@ -173,7 +303,7 @@ export default function SuitLabs() {
 
                     </AnimatePresence>
 
-                    {/* RIGHT */}
+                    {/* RIGHT — EXPERIENCE DOSSIER */}
 
                     <AnimatePresence mode="wait">
 
@@ -195,42 +325,118 @@ export default function SuitLabs() {
                                 duration: 0.5,
                             }}
                             className="
-                                rounded-3xl
+                                rounded-2xl
                                 border
                                 border-cyan-400/20
                                 bg-slate-950/60
+                                p-5
                                 backdrop-blur-xl
-                                p-10
+
+                                sm:rounded-3xl
+                                sm:p-8
+
+                                md:p-10
                             "
                         >
 
-                            <h3 className="heading text-4xl">
+                            {/* MOBILE ACTIVE SUIT */}
+
+                            <div
+                                className="
+                                    mb-6
+                                    flex
+                                    items-center
+                                    justify-between
+                                    border-b
+                                    border-cyan-400/10
+                                    pb-5
+                                    lg:hidden
+                                "
+                            >
+                                <div>
+                                    <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-cyan-400">
+                                        Active Suit
+                                    </p>
+
+                                    <h3 className="heading mt-1 text-2xl text-white">
+                                        {exp.suit}
+                                    </h3>
+                                </div>
+
+                                <div
+                                    className="
+                                        flex
+                                        h-10
+                                        w-10
+                                        items-center
+                                        justify-center
+                                        rounded-full
+                                        border
+                                        border-cyan-400/30
+                                        bg-cyan-400/10
+                                    "
+                                >
+                                    <Shield
+                                        size={19}
+                                        className="text-cyan-300"
+                                    />
+                                </div>
+                            </div>
+
+                            {/* Role */}
+
+                            <h3
+                                className="
+                                    heading
+                                    text-3xl
+                                    leading-tight
+                                    text-white
+                                    sm:text-4xl
+                                "
+                            >
                                 {exp.role}
                             </h3>
 
-                            <div className="mt-8 space-y-4">
+                            {/* Info */}
 
-                                <Info icon={<Building2 size={18} />}>
+                            <div className="mt-6 space-y-3 sm:mt-8 sm:space-y-4">
+
+                                <Info icon={<Building2 size={17} />}>
                                     {exp.company}
                                 </Info>
 
-                                <Info icon={<MapPin size={18} />}>
+                                <Info icon={<MapPin size={17} />}>
                                     {exp.location}
                                 </Info>
 
-                                <Info icon={<Calendar size={18} />}>
+                                <Info icon={<Calendar size={17} />}>
                                     {exp.duration}
                                 </Info>
 
                             </div>
 
-                            <div className="my-10 h-px bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent" />
+                            <div className="my-7 h-px bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent sm:my-10" />
 
-                            <h4 className="font-mono text-cyan-300 tracking-[0.3em] uppercase text-sm">
+                            {/* Mission Log */}
+
+                            <h4
+                                className="
+                                    flex
+                                    items-center
+                                    gap-2
+                                    font-mono
+                                    text-xs
+                                    uppercase
+                                    tracking-[0.2em]
+                                    text-cyan-300
+                                    sm:text-sm
+                                    sm:tracking-[0.3em]
+                                "
+                            >
                                 Mission Log
                             </h4>
 
-                            <div className="mt-6 space-y-4">
+                            <div className="mt-5 space-y-4 sm:mt-6">
 
                                 {exp.mission.map((item, i) => (
 
@@ -247,15 +453,27 @@ export default function SuitLabs() {
                                         transition={{
                                             delay: i * 0.15,
                                         }}
-                                        className="flex gap-4"
+                                        className="flex gap-3 sm:gap-4"
                                     >
 
                                         <CheckCircle2
-                                            className="text-cyan-400 mt-1"
-                                            size={20}
+                                            className="
+                                                mt-1
+                                                shrink-0
+                                                text-cyan-400
+                                            "
+                                            size={18}
                                         />
 
-                                        <p className="text-slate-300">
+                                        <p
+                                            className="
+                                                text-sm
+                                                leading-6
+                                                text-slate-300
+                                                sm:text-base
+                                                sm:leading-7
+                                            "
+                                        >
                                             {item}
                                         </p>
 
@@ -265,14 +483,38 @@ export default function SuitLabs() {
 
                             </div>
 
-                            <div className="mt-12">
+                            {/* Tech Modules */}
 
-                                <h4 className="font-mono text-cyan-300 tracking-[0.3em] uppercase text-sm flex items-center gap-2">
-                                    <Cpu size={16} />
+                            <div className="mt-8 sm:mt-12">
+
+                                <h4
+                                    className="
+                                        flex
+                                        items-center
+                                        gap-2
+                                        font-mono
+                                        text-xs
+                                        uppercase
+                                        tracking-[0.2em]
+                                        text-cyan-300
+                                        sm:text-sm
+                                        sm:tracking-[0.3em]
+                                    "
+                                >
+                                    <Cpu size={15} />
                                     Tech Modules
                                 </h4>
 
-                                <div className="mt-6 flex flex-wrap gap-3">
+                                <div
+                                    className="
+                                        mt-4
+                                        flex
+                                        flex-wrap
+                                        gap-2
+                                        sm:mt-6
+                                        sm:gap-3
+                                    "
+                                >
 
                                     {exp.technologies.map((tech) => (
 
@@ -287,10 +529,13 @@ export default function SuitLabs() {
                                                 border
                                                 border-cyan-400/20
                                                 bg-cyan-500/10
-                                                px-4
-                                                py-2
-                                                text-sm
+                                                px-3
+                                                py-1.5
+                                                text-xs
                                                 text-cyan-200
+                                                sm:px-4
+                                                sm:py-2
+                                                sm:text-sm
                                             "
                                         >
                                             {tech}
@@ -308,9 +553,9 @@ export default function SuitLabs() {
 
                 </div>
 
-                {/* Selector */}
+                {/* DESKTOP SELECTOR */}
 
-                <div className="mt-16 flex justify-center gap-6">
+                <div className="mt-16 hidden justify-center gap-6 lg:flex">
 
                     {experiences.map((item, index) => (
 
@@ -320,12 +565,13 @@ export default function SuitLabs() {
                             whileTap={{ scale: 0.95 }}
                             onClick={() => setActive(index)}
                             className={`
-                                px-8
-                                py-3
                                 rounded-full
                                 border
+                                px-8
+                                py-3
                                 transition-all
                                 duration-300
+
                                 ${active === index
                                     ? "border-cyan-400 bg-cyan-500/20 text-cyan-300 shadow-[0_0_20px_rgba(34,211,238,.35)]"
                                     : "border-slate-700 text-slate-400 hover:border-cyan-400/40"
@@ -340,7 +586,6 @@ export default function SuitLabs() {
                 </div>
 
             </div>
-
         </section>
     );
 }
@@ -353,9 +598,21 @@ function Info({
     children: React.ReactNode;
 }) {
     return (
-        <div className="flex items-center gap-3 text-slate-300">
-            <span className="text-cyan-400">{icon}</span>
-            {children}
+        <div
+            className="
+                flex
+                items-center
+                gap-3
+                text-sm
+                text-slate-300
+                sm:text-base
+            "
+        >
+            <span className="shrink-0 text-cyan-400">
+                {icon}
+            </span>
+
+            <span>{children}</span>
         </div>
     );
 }

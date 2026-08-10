@@ -7,7 +7,7 @@ export const achievements = [
         category: "Coding",
         status: "Top 11%",
         color: "cyan",
-        link: "https://leetcode.com/u/Sri1307/",
+        link: "https://leetcode.com/u/-/",
     },
     {
         id: 2,

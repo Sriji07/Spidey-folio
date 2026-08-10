@@ -6,6 +6,7 @@ import SuitLabs from "@/components/sections/SuitLabs";
 import MissionControl from "@/components/missions/MissionControl";
 import Achievements from "@/components/achievements/Achievements";
 import ContactTerminal from "@/components/contact/ContactTerminal";
+import Footer from "@/components/sections/footer";
 
 
 export default function Home() {
@@ -21,6 +22,7 @@ export default function Home() {
         <MissionControl />
         <Achievements />
         <ContactTerminal />
+        <Footer />
       </main>
     </>
   );

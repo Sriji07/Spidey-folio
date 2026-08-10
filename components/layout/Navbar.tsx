@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import NavItem from "../ui/NavItem";
-import Image from "next/image";
 
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
@@ -41,12 +40,22 @@ export default function Navbar() {
                     max-w-7xl
                     items-center
                     justify-center
-                    gap-14
-                    px-8
+
+                    gap-4
+                    px-3
+
+                    sm:gap-7
+                    sm:px-5
+
+                    md:gap-10
+                    md:px-8
+
+                    lg:gap-14
                 "
             >
-
-                <NavItem href="#home">Story</NavItem>
+                <NavItem href="#home">
+                    Story
+                </NavItem>
 
                 <NavItem href="#powers">
                     Abilities

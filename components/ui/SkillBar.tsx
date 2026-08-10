@@ -20,22 +20,49 @@ export default function SkillBar({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="mb-10"
+            className="mb-8 sm:mb-10"
         >
-            <div className="mb-3 flex justify-between">
-
-                <span className="font-mono tracking-[0.3em] text-cyan-300">
+            {/* Skill Header */}
+            <div className="flex items-center justify-between gap-3">
+                <span
+                    className="
+                        font-mono
+                        text-xs
+                        tracking-[0.15em]
+                        text-cyan-300
+                        sm:text-sm
+                        sm:tracking-[0.25em]
+                        md:tracking-[0.3em]
+                    "
+                >
                     {title}
                 </span>
 
-                <span className="font-mono text-cyan-400">
+                <span
+                    className="
+                        shrink-0
+                        font-mono
+                        text-xs
+                        text-cyan-400
+                        sm:text-sm
+                    "
+                >
                     {level}%
                 </span>
-
             </div>
 
-            <div className="h-2 overflow-hidden rounded-full bg-white/10">
-
+            {/* Progress Bar */}
+            <div
+                className="
+                    mt-3
+                    h-1.5
+                    overflow-hidden
+                    rounded-full
+                    bg-white/10
+                    sm:mt-4
+                    sm:h-2
+                "
+            >
                 <motion.div
                     initial={{ width: 0 }}
                     whileInView={{ width: `${level}%` }}
@@ -53,10 +80,19 @@ export default function SkillBar({
                         to-pink-400
                     "
                 />
-
             </div>
 
-            <div className="mt-4 flex flex-wrap gap-2">
+            {/* Technologies */}
+            <div
+                className="
+                    mt-3
+                    flex
+                    flex-wrap
+                    gap-1.5
+                    sm:mt-4
+                    sm:gap-2
+                "
+            >
                 {tech.map((item, index) => (
                     <TerminalBadge
                         key={item}
