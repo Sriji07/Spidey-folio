@@ -13,12 +13,22 @@ function InfoRow({
     children: React.ReactNode;
 }) {
     return (
-        <div className="grid grid-cols-[180px_1fr] gap-6 py-4 border-b border-cyan-400/10 last:border-none">
-            <span className="font-mono uppercase tracking-[0.35em] text-cyan-300 text-sm">
+        <div className="flex flex-col gap-1.5 py-3 sm:gap-2 sm:py-4">
+            <p
+                className="
+                    font-mono
+                    text-[10px]
+                    uppercase
+                    tracking-[0.25em]
+                    text-slate-500
+                    sm:text-xs
+                    sm:tracking-[0.3em]
+                "
+            >
                 {label}
-            </span>
+            </p>
 
-            <div className="text-white">
+            <div className="text-sm text-white sm:text-base">
                 {children}
             </div>
         </div>
@@ -35,12 +45,13 @@ export default function DatabaseTerminal() {
             className="
                 relative
                 overflow-hidden
-                rounded-3xl
+                rounded-2xl
                 border
                 border-cyan-400/20
                 bg-slate-950/55
                 backdrop-blur-xl
                 shadow-[0_0_60px_rgba(34,211,238,.08)]
+                sm:rounded-3xl
             "
         >
             {/* Animated scan line */}
@@ -62,14 +73,26 @@ export default function DatabaseTerminal() {
                 "
             />
 
-            <div className="p-10">
-
+            <div
+                className="
+                    p-5
+                    sm:p-7
+                    md:p-10
+                "
+            >
                 <InfoRow label="STATUS">
                     <StatusChip status={profile.status} />
                 </InfoRow>
 
                 <InfoRow label="SPECIALIZATION">
-                    <span className="heading text-3xl">
+                    <span
+                        className="
+                            heading
+                            text-2xl
+                            leading-tight
+                            sm:text-3xl
+                        "
+                    >
                         {profile.specialization}
                     </span>
                 </InfoRow>
@@ -83,18 +106,26 @@ export default function DatabaseTerminal() {
                 </InfoRow>
 
                 <InfoRow label="GRADUATION">
-                    <span className="text-pink-300 font-semibold">
+                    <span className="font-semibold text-pink-300">
                         {profile.graduation}
                     </span>
                 </InfoRow>
 
-                <div className="my-10 h-px bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent" />
+                <div
+                    className="
+                        my-6
+                        h-px
+                        bg-gradient-to-r
+                        from-transparent
+                        via-cyan-400/30
+                        to-transparent
+                        sm:my-8
+                        md:my-10
+                    "
+                />
 
                 <PrimaryAbilities />
-
-
             </div>
-
         </motion.div>
     );
 }
